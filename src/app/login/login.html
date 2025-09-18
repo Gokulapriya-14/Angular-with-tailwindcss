@@ -1,0 +1,47 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
+    <h1 class="text-3xl font-bold text-center mb-6">Login</h1>
+
+    <!-- Email -->
+    <div class="mb-4">
+      <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter your email"
+        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    <!-- Password -->
+    <div class="mb-4 relative">
+      <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <i
+        id="togglePassword"
+        class="fa-solid fa-eye absolute right-3 top-[42px] cursor-pointer text-gray-500"
+        (click)="togglePassword('password', 'togglePassword')"
+      ></i>
+    </div>
+
+    <!-- Login Button -->
+    <div class="flex justify-center">
+      <input type="button" value="Login" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 cursor-pointer"/>
+    </div>
+
+    <!-- Register Link -->
+    <div class="mt-4">
+      <h6 class="text-center">
+        Don't have an account?
+        <a (click)="navigatetoregister()" class="text-blue-500 hover:underline">Register</a>
+      </h6>
+    </div>
+  </div>
+</div>
