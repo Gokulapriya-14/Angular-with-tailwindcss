@@ -1,12 +1,22 @@
-
-
 import { Routes } from '@angular/router';
-import { Login } from './login/login';
-import { Register } from './register/register';
-
+import { AuthGuard } from './auth-guard';
+import { NonAuthGuard } from './non-auth-guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'register', pathMatch: 'full' },
-  { path: 'register', component: Register },
-  { path: 'login', component: Login },
+  { 
+    path: 'register', 
+    loadComponent: () => import('./register/register').then(m => m.Register),
+    canActivate: [NonAuthGuard]  
+  },
+  { 
+    path: 'login', 
+    loadComponent: () => import('./login/login').then(m => m.Login),
+    canActivate: [NonAuthGuard]
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard/dashboard').then(m => m.Dashboard),
+    canActivate: [AuthGuard]
+  },
+  { path: '', redirectTo: '/register', pathMatch: 'full' }
 ];

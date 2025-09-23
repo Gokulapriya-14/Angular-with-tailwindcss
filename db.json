@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": "4262",
+      "name": "abc",
+      "email": "abc@gmail.com",
+      "password": "Test@12345!X"
+    },
+    {
+      "id": "56ad",
+      "name": "Test",
+      "email": "Testa@gmail.com",
+      "password": "example"
+    },
+    {
+      "id": "4718",
+      "name": "Ram",
+      "email": "Ramu@gmil.com",
+      "password": "ramuramu"
+    },
+    {
+      "id": "44b5",
+      "name": "Ruban",
+      "email": "ruban@gmail.com",
+      "password": "Test@123"
+    }
+  ]
+}

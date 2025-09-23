@@ -1,15 +1,23 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { importProvidersFrom } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // ✅ Required for Toastr
+import { ToastrModule } from 'ngx-toastr';
+
 import { App } from './app/app';
-import { Register } from './app/register/register';
-import { Login } from './app/login/login';
+import { routes } from './app/app.routes';
 
 bootstrapApplication(App, {
   providers: [
-    provideRouter([
-      { path: '', redirectTo: 'register', pathMatch: 'full' },
-      { path: 'register', component: Register },
-      { path: 'login', component: Login }
-    ])
+    importProvidersFrom(
+      HttpClientModule,
+      BrowserAnimationsModule, // ✅ Required
+      ToastrModule.forRoot({
+        positionClass: 'toast-center-center',
+        timeOut: 3000
+      })
+    ),
+    provideRouter(routes)
   ]
 }).catch(err => console.error(err));
