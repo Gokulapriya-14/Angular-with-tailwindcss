@@ -32,6 +32,9 @@
         <small *ngIf="f['email'].touched && f['email'].errors?.['email']" class="text-red-500 text-sm">
           Invalid email format
         </small>
+        <small *ngIf="registerForm.get('email')?.hasError('emailTaken') && registerForm.get('email')?.touched" class="text-red-500 text-sm">
+  This email is already registered.
+        </small>
       </div>
 
       <!-- Password -->

@@ -1,9 +1,11 @@
+// src/app/login/login.ts
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { UserService, User } from '../service/user.service';
+import { UserService } from '../service/user.service';
 import { ToastrService } from 'ngx-toastr';
+import { noSpacesValidator } from '../validator/customvalidator';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -24,8 +26,8 @@ export class Login implements OnInit {
 
   ngOnInit() {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
+      email: ['', [Validators.required, Validators.email],],
+    password: ['', [Validators.required, noSpacesValidator()]] 
     });
   }
 
@@ -37,25 +39,31 @@ export class Login implements OnInit {
     this.submitted = true;
 
     if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched()
+      console.log('[Login] Form is invalid');
       return;
     }
 
-    this.userService.getUsers().subscribe(users => {
-      const user = users.find(u =>
-        u.email === this.f['email'].value && u.password === this.f['password'].value
-      );
+    const email = this.f['email'].value;
+    const password = this.f['password'].value;
 
-      if (user) {
-        localStorage.setItem('user', JSON.stringify(user));
-        localStorage.setItem('token', 'logged-in');  
-        this.toastr.success('Login successful!', 'Success');  
-        this.router.navigate(['/dashboard']);
-      } else {
-        alert('Invalid credentials');
+    console.log('[Login] Submitting with:', { email, password });
+
+    this.userService.login(email, password).subscribe({
+      next: (user) => {
+        if (user) {
+          console.log('[Login] Login successful:', user);
+          this.toastr.success('Login successful!', 'Success');
+          this.router.navigate(['/dashboard']);
+        } else {
+          console.warn('[Login] Invalid email or password');
+          this.toastr.error('Invalid email or password', 'Login Failed');
+        }
+      },
+      error: (err) => {
+        console.error('[Login] Login error:', err);
+        this.toastr.error('Something went wrong. Please try again later.', 'Error');
       }
-    }, error => {
-      console.error('Error fetching users:', error);
-      alert('An error occurred. Please try again later.');
     });
   }
 

@@ -15,9 +15,9 @@ import { routes } from './app.routes';
 })
 export class App {
   protected readonly title = signal('angularapp');
-  //ngOnInit(): void {
+ // ngOnInit(): void {
    // localStorage.removeItem('token');
-   // localStorage.removeItem('user');
- // }
+    //localStorage.removeItem('user');
+  //}
 
 }

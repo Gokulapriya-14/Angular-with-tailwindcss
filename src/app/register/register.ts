@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators, AbstractControl, ReactiveFormsModul
 import { CommonModule } from '@angular/common';
 import { UserService, User } from '../service/user.service'; // ✅ Add this
 import { ToastrService } from 'ngx-toastr';
+import { emailExistsValidator } from '../validator/emailexistsvalidation';
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -25,7 +26,7 @@ export class Register implements OnInit {
   ngOnInit(): void {
     this.registerForm = this.fb.group({
       name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email],[emailExistsValidator(this.userService)] ],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', Validators.required]
     }, {
