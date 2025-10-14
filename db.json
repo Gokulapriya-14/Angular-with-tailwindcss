@@ -29,6 +29,12 @@
       "name": "Ruban",
       "email": "ruban@gmail.com",
       "password": "Test@123"
+    },
+    {
+      "id": "ad63",
+      "name": "xyz",
+      "email": "xyz@gmail.com",
+      "password": "sparkout"
     }
   ]
 }

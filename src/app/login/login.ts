@@ -52,7 +52,8 @@ export class Login implements OnInit {
     this.userService.login(email, password).subscribe({
       next: (user) => {
         if (user) {
-          console.log('[Login] Login successful:', user);
+           localStorage.setItem('user', JSON.stringify(user));  
+          //console.log('[Login] Login successful:', user);
           this.toastr.success('Login successful!', 'Success');
           this.router.navigate(['/dashboard']);
         } else {

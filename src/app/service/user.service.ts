@@ -49,9 +49,14 @@ checkEmailExists(email: string): Observable<boolean> {
     map(users => users.length > 0), // If email already exists, return true
     catchError(error => {
       console.error('Error checking email:', error);
-      return of(false); // Default to false if error occurs
+      return of(false); 
     })
   );
 }
+getUserById(id: string): Observable<User> {
+  return this.http.get<User>(`${this.apiUrl}/${id}`);
+}
+
+
 
 }

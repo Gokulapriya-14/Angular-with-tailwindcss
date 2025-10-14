@@ -28,10 +28,23 @@ export class Register implements OnInit {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email],[emailExistsValidator(this.userService)] ],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required]
+      confirmPassword: ['']
     }, {
       validators: this.passwordMatchValidator
     });
+    this.registerForm.get('password')?.valueChanges.subscribe(passwordValue => {
+    const confirmPasswordControl = this.registerForm.get('confirmPassword');
+
+    if (passwordValue) {
+      // Add required validator dynamically
+      confirmPasswordControl?.setValidators([Validators.required]);
+    } else {
+      // Remove all validators dynamically
+      confirmPasswordControl?.setValidators(null);
+    }
+    confirmPasswordControl?.updateValueAndValidity();
+  });
+
   }
 
   passwordMatchValidator(form: AbstractControl) {
